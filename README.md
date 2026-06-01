@@ -1,27 +1,27 @@
 # Pakalorie Threading Assignment
 
-This repository contains a small Final Year Project feature demo for the Parallel and Distributed Computing assignment.
+This is a small Parallel and Distributed Computing task linked to my FYP, Pakalorie.
 
-Added feature: multithreaded batch nutrition analysis for Pakalorie food scan results.
+Pakalorie is a food recognition and calorie tracking app. For this assignment, I added a batch nutrition processor that handles multiple food scan results using Python threads.
 
-## What It Does
+## What I Added
 
-Pakalorie is an AI-powered Pakistani food recognition and calorie tracking app. This assignment demo takes multiple food scan results and processes their nutrition estimates in parallel using Python threads.
+The program takes sample food scan results, like biryani, nihari, daal chawal, and karahi, then sends them to worker threads. Each thread calculates the calories and macros for one item.
 
-The main implementation uses:
+The code uses:
 
 - `ThreadPoolExecutor`
-- A worker function named `estimate_nutrition`
-- Multiple sample Pakalorie food scan items
-- Sequential vs parallel execution time comparison
+- `estimate_nutrition()` as the worker function
+- multiple food scan inputs
+- a comparison between normal sequential processing and threaded processing
 
-## Navigation Flow
+## Flow
 
-1. User scans or selects multiple food items in Pakalorie.
-2. Each food item is placed into a batch processing queue.
-3. Each item is assigned to a worker thread.
-4. Threads calculate nutrition values in parallel.
-5. The final combined calorie and macro result is printed.
+1. A user scans or selects more than one food item.
+2. The app receives those food names as scan results.
+3. Each food item goes to a separate worker thread.
+4. The threads calculate nutrition values at the same time.
+5. The program prints each result and the combined meal total.
 
 ## How To Run
 
@@ -29,19 +29,11 @@ The main implementation uses:
 python main.py
 ```
 
-## Expected Output
+## Output
 
-The terminal output shows:
-
-- Multiple Pakalorie food scan results
-- Worker thread names
-- Calories and macro values
-- Combined meal total
-- Sequential processing time
-- Parallel processing time
-- Speed improvement
+The output prints the worker thread used for each food item, the estimated calories, protein, carbs, and fat. It also prints the sequential time, parallel time, and the speed improvement.
 
 ## Files
 
-- `main.py` - main multithreading implementation
-- `README.md` - assignment description and navigation flow
+- `main.py`: threading logic and sample Pakalorie food data
+- `README.md`: short explanation of the feature and flow
